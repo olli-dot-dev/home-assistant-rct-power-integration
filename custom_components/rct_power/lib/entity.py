@@ -208,6 +208,9 @@ class RctPowerSensorEntityDescription(
         [RctPowerSensorEntity, list[ApiResponseValue | None]],
         StateType | date | datetime | Decimal,
     ] = get_first_api_response_value_as_state
+    # for a counter the inverter resets every day, month or year: the total
+    # counter it is compared with to detect the reset
+    total_object_name: str | None = None
 
 
 @dataclass(frozen=True, kw_only=True)

@@ -14,6 +14,7 @@ from .lib.entities import (
     inverter_sensor_entity_descriptions,
 )
 from .lib.entity import RctPowerBitfieldSensorEntity, RctPowerSensorEntity
+from .lib.period_counter import RctPowerPeriodCounterSensorEntity
 
 
 async def async_setup_entry(
@@ -34,7 +35,11 @@ async def async_setup_entry(
     ]
 
     inverter_sensor_entities = [
-        RctPowerSensorEntity(
+        (
+            RctPowerPeriodCounterSensorEntity
+            if entity_description.total_object_name
+            else RctPowerSensorEntity
+        )(
             coordinators=list(data.update_coordinators.values()),
             config_entry=entry,
             entity_description=entity_description,
